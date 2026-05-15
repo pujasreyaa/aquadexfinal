@@ -6,8 +6,9 @@
   <title>Analysis - AquaDex</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"rel="stylesheet"/>
+  <link rel="stylesheet" href="navbar.css">
   <link rel="stylesheet" href="theme.css">
-<script src="theme.js" defer></script>
+  <script src="theme.js" defer></script>
 
   <style>
     body {
@@ -16,101 +17,77 @@
       background-color: #00334e;
       color: #fff;
     }
-
     .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 70px;
-      background-color: #002a44;
-      z-index: 1000;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      
-    }
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background-color: #002a44;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
 
-    .navbar-inner {
-      width: 100%;
-      max-width: 1200px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 40px;
-    }
+.navbar-inner {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+}
 
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 20px;
-      font-weight: 700;
-      color: #00bcd4;
-      cursor: pointer;
-      margin-left: -150px;
-    }
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #00bcd4;
+  cursor: pointer;
+  text-decoration: none;
+  flex: 1;
+  margin-left: -140px;
+}
 
-    .logo img {
-      height: 42px;
-      width: 42px;
-      border-radius: 50%;
-      margin-right: 40x;
-    }
+.logo img {
+  height: 38px;
+  width: 38px;
+  border-radius: 50%;
+  object-fit: contain;
+}
 
-    
-   
-      .navbar nav {
-      display: flex;
-      gap: 30px;
-      justify-content: center;
-      flex: 1;
-      
-      
-    }
+.navbar nav {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  align-items: center;
+  flex: 2;
+}
 
-    
+.navbar nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.3s, border-color 0.3s;
+  white-space: nowrap;
+}
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.3s;
-      position: relative;
-    
-    }
+.navbar nav a:hover {
+  color: #00bcd4;
+}
 
-    nav a:hover {
-      color: #00bcd4;
-    }
-
-    nav a.active {
-      font-weight: bold;
-      border-bottom: 2px solid #00bcd4;
-      padding-bottom: 4px;
-      color: #00bcd4;
-    }
-
-    .auth-container {
-      display: flex;
-      align-items: center;
-    }
-
-    .user-icon {
-      width: 35px;
-      height: 35px;
-      border-radius: 50%;
-      overflow: hidden;
-      position: relative;
-      right: -130px;
-    }
-
-    .user-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+.navbar nav a.active {
+  color: #00bcd4;
+  border-bottom: 2px solid #00bcd4;
+  font-weight: 600;
+}
 
     .analysis-section {
       padding: 120px 20px 60px 20px;
@@ -213,7 +190,6 @@
       </nav>
 
       <div class="auth-container" id="auth-container">
-        <!-- Only Profile Icon -->
         <a href="profile.html" class="user-icon" title="Profile">
           <img src="icon1.jpg" alt="User Profile" />
         </a>

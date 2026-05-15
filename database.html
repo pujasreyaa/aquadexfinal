@@ -5,124 +5,78 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Marine Organism Database</title>
   <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme.js" defer></script>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* General Reset */
+    
     * {
       margin: 0;
       font-family: 'Poppins', sans-serif;
       padding: 0;
       box-sizing: border-box;
+      background-color: #002a44;
     }
 
     body {
       font-family: 'Poppins', sans-serif;
-      background-color: #00334e;
-      color: #333;
+      background-color: var(--bg-color);
+      color: var(--text-color);
       line-height: 1.6;
     }
 
     .container {
       width: 100%;
       padding: 20px;
-      padding-top: 80px; /* Account for fixed navbar */
+      padding-top: 80px;
     }
+  .navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background-color: #002a44;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 20px;
+  color: #00bcd4;
+  margin-left: -170px;
+}
 
-    /* Navbar Styling */
-    
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 70px; /* Set a consistent height */
-      background-color: #002a44;
-      z-index: 1000;
-      display: flex;
-      justify-content: center; /* Center the inner container */
+.logo img {
+  height: 42px;
+  width: 42px;
+  border-radius: 50%;
+  object-fit: contain;
+}
+.profile-icon {
+      display: none;
       align-items: center;
-      
-      
-    }
-
-    .navbar-inner {
-      width: 100%;
-      max-width: 1200px; /* Limit the navbar width on larger screens */
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 40px; 
-      
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 20px; /* Keeping the same font size from your original version */
-      font-weight: 700;
-      color: #00bcd4;
-      margin-left: -190px;
-    }
-
-    .logo img {
-      height: 42px;
-      width: 42px;
-      border-radius: 50%;
-      margin-left: 10px;
-    }
-
-    .navbar nav {
-      display: flex;
-      gap: 30px;
+      margin-right: -190px;
       justify-content: center;
-      flex: 1;
-      margin-left: 10px;
+      background-color: transparent;
+      border: none;
+      cursor: pointer;
     }
 
-    .navbar nav a {
-      color: white;
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.3s;
-    }
-
-    .navbar nav a:hover {
-      color: #00bcd4;
-    }
-
-    .navbar nav a.active {
-      font-weight: bold;
-      border-bottom: 2px solid #00bcd4;
-      padding-bottom: 4px;
-      color: #00bcd4;
-    }
-
-    .navbar .auth-container {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .user-icon {
+    .profile-icon img {
       width: 35px;
       height: 35px;
       border-radius: 50%;
-      overflow: hidden;
-      cursor: pointer;
-      position: relative;
-      left: 175px;
     }
 
-    .user-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Search & Filter Section */
-    .search-container {
+ .search-container {
       display: flex;
       justify-content: center;
       gap: 15px;
@@ -149,34 +103,46 @@
       border-radius: 5px;
       border: 1px solid #ccc;
       font-size: 14px;
+      color: #ccc;
     }
 
     /* Table Container */
     .table-container {
       overflow-x: auto;
-      background: white;
+      background: var(--card-bg);
       border-radius: 10px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 2px 6px rgba(255, 255, 255, 0.1);
       max-width: 1200px;
       margin: 0 auto;
-      border: 1px solid #eee;
+      border: 1px solid #9a9a9a;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
+      border: 1px solid #9a9a9a;
+      box-shadow: 0 2px 4px rgba(255, 255, 255, 0.1);
     }
 
-    th, td {
+    td {
       padding: 14px;
       text-align: left;
-      border-bottom: 1px solid #eee;
+      border-bottom: 1px solid #070707;
+      color: #ffffff;
+      border: 1px solid #9a9a9a;
+      
     }
 
     th {
-      background-color: #f4f6f9;
-      font-weight: 600;
+      background-color: #002a44;
+      padding: 14px;
+      text-align: left;
+      border-bottom:1px solid #070707;
       font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      border: 1px solid #9a9a9a;
+      box-shadow:  0 2px 4px rgba(255, 255, 255, 0.1);
     }
 
     td img {
@@ -184,13 +150,12 @@
       height: 50px;
       object-fit: cover;
       border-radius: 5px;
+      
     }
-
-    /* Type Tags */
     .type {
       padding: 6px 12px;
       border-radius: 15px;
-      color: white;
+      color: rgb(255, 255, 255);
       font-size: 13px;
       display: inline-block;
     }
@@ -207,7 +172,6 @@
       background-color: #607d8b;
     }
 
-    /* Pagination */
     .pagination {
       display: flex;
       justify-content: center;
@@ -217,8 +181,8 @@
 
     .pagination button {
       padding: 8px 16px;
-      background-color: #00bcd4;
-      color: white;
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
       border: none;
       border-radius: 5px;
       cursor: pointer;
@@ -226,7 +190,8 @@
     }
 
     .pagination button:hover {
-      background-color: #0097a7;
+      background-color: var(--nav-bg);
+      color: var(--text-color);
     }
 
     .pagination button:disabled {
@@ -238,12 +203,11 @@
 <body>
 
   <div class="container">
-    <!-- Navbar -->
     <header class="navbar">
       <div class="navbar-inner">
-        <div class="logo">
-          <img src="logo.png" alt="Logo" /> <!-- Replace with actual logo path -->
-          AquaDex
+        <div class="logo" onclick="location.href='home.html'">
+          <img src="logo.png" alt="Logo" />
+          <span>AquaDex</span>
         </div>
         <nav>
           <a href="home.html">Home</a>
@@ -259,7 +223,6 @@
       </div>
     </header>
 
-    <!-- Search & Filter -->
     <div class="search-container">
       <input type="text" placeholder="Search by species or genus..." />
       <select>
@@ -270,7 +233,6 @@
       </select>
     </div>
 
-    <!-- Table -->
     <div class="table-container">
       <table>
         <thead>
@@ -334,12 +296,7 @@
       </table>
     </div>
 
-    <!-- Pagination -->
-    <div class="pagination">
-      <button disabled>1</button>
-      <button>2</button>
-    </div>
-  </div>
+   
 
 </body>
 </html>

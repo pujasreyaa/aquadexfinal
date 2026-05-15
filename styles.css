@@ -1,4 +1,4 @@
-/* General reset */
+
 * {
   margin: 0;
   padding: 0;
@@ -9,13 +9,13 @@ body {
   font-family: 'Poppins', sans-serif;
   background-color: #002a44;
   color: #ffffff;
-  padding-top: 70px; /* ✅ Push content below fixed navbar */
+  padding-top: 70px; 
 }
 
-/* Navbar */
+
 .navbar {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   background-color: #002a44;
   padding: 15px 40px;
@@ -25,7 +25,14 @@ body {
   width: 100%;
   z-index: 1000;
   box-sizing: border-box;
-  /* ❌ removed margin-left */
+}
+
+.navbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
 }
 
 .logo {
@@ -35,6 +42,7 @@ body {
   font-weight: 700;
   font-size: 20px;
   color: #00bcd4;
+  margin-left: -140px;
 }
 
 .logo img {
@@ -55,6 +63,8 @@ body {
   font-weight: 500;
   transition: color 0.3s;
   position: relative;
+  padding-bottom: 6px;
+  border-bottom: 2px solid transparent;
 }
 
 .navbar nav a:hover {
@@ -64,7 +74,6 @@ body {
 .navbar nav a.active {
   font-weight: bold;
   border-bottom: 2px solid #00bcd4;
-  padding-bottom: 4px;
   color: #00bcd4;
 }
 
@@ -84,7 +93,7 @@ body {
   border: 1px solid #00bcd4;
 }
 
-/* Hero Section - Full Background Blur */
+
 .hero {
   position: relative;
   height: 70vh;
@@ -95,7 +104,7 @@ body {
   border-radius: 0;
 }
 
-/* Background Blur */
+
 .hero-bg {
   position: absolute;
   top: 0;
@@ -109,7 +118,6 @@ body {
   z-index: -1;
 }
 
-/* Overlay for text readability */
 .hero::after {
   content: '';
   position: absolute;
@@ -121,7 +129,6 @@ body {
   z-index: 0;
 }
 
-/* Centered Text */
 .hero-content {
   z-index: 2;
   max-width: 800px;
@@ -142,7 +149,6 @@ body {
   color: #ffffff;
 }
 
-/* Stats Section */
 .stats {
   display: flex;
   justify-content: space-around;
@@ -163,7 +169,6 @@ body {
   color: #00bcd4;
 }
 
-/* Organism table */
 .organism-table {
   background: #ffffff;
   padding: 40px 20px;
@@ -197,7 +202,7 @@ body {
   padding: 12px;
   border-bottom: 1px solid #ddd;
   text-align: left;
-  color: #000; /* ✅ Fix: visible table text */
+  color: #000; 
 }
 
 .organism-table img {
@@ -223,7 +228,6 @@ body {
   color: white;
 }
 
-/* Recent samples */
 .recent-samples {
   background: #003b5c;
   padding: 40px 20px;
@@ -262,7 +266,6 @@ body {
   color: #555;
 }
 
-/* Footer */
 .footer {
   background: #002f47;
   color: white;

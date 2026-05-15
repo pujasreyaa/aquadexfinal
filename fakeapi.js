@@ -1,7 +1,3 @@
-// fakeApi.js
-// Simple mocked API for frontend development.
-// Replace functions with real fetch() calls later.
-
 (function(global){
   const placeholder = 'data:image/svg+xml;utf8,'
     + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80"><rect width="100%" height="100%" fill="%23cfeeff"/><text x="8" y="45" font-size="14" fill="%23005599">Sample</text></svg>');
@@ -21,7 +17,6 @@
     { id:3, title:"Deep Sea Sample", when:"1 day ago", count:18, conf:89.2, thumb:placeholder }
   ];
 
-  // generate a list of organisms
   const categories = ["Phytoplankton","Zooplankton","Crustacean","Unidentified"];
   const organisms = Array.from({length:30}, (_,i) => {
     const name = ["Coscinodiscus sp.","Copepod sp.","Diatom A","Navicula sp.","Tintinnid sp.","Dino X"][i%6] + " " + (i+1);
@@ -43,9 +38,6 @@
   const API = {
     getStats(){ return delay(Object.assign({}, MOCK_STATS)) },
     getRecentSamples(){ return delay(recentSamples.slice(0,5)) },
-    /**
-     * params: {page, perPage, search, filter}
-     */
     getOrganisms({page=1, perPage=8, search='', filter=''} = {}){
       let list = organisms.slice();
       if(search){
@@ -61,7 +53,6 @@
       return delay({items, total});
     },
     uploadImage(file){
-      // emulate upload + analysis
       return new Promise((resolve) => {
         setTimeout(() => {
           resolve({
@@ -77,7 +68,6 @@
       });
     },
     captureSample(){
-      // emulates live capture -> returns a sample object
       return delay({
         id: Date.now(),
         title: "Live Capture " + new Date().toLocaleTimeString(),

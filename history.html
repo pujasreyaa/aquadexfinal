@@ -6,15 +6,11 @@
   <title>AquaDex - History</title>
   <link rel="icon" type="image/png" href="logo.png">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="navbar.css">
   <link rel="stylesheet" href="theme.css">
-<script src="theme.js" defer></script>
+  <script src="theme.js" defer></script>
   <style>
-    /* Reset & Base Styles */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: 'Poppins', sans-serif;
@@ -23,73 +19,11 @@
       line-height: 1.6;
     }
 
-    /* Navbar */
-    .navbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 2rem;
-      background-color: #0a2a43;
-      border-bottom: 1px solid #2c4b65;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #00c7ff;
-    }
-
-    .logo img {
-      width: 32px;
-      height: 32px;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      flex: 1;
-      justify-content: center; /* Centers the nav links */
-      
-    }
-
-    .nav-link {
-      color: white;
-      text-decoration: none;
-      font-size: 1rem;
-      transition: color 0.3s ease;
-    }
-    .nav-link:hover {
-        color: #00bcd4;
-    }
-    .nav-link.nav-link.active {
-        color: #00bcd4;
-        border-bottom: 2px solid #00bcd4;
-    }
-
-    .navbar nav a {
-        text-decoration: none;
-        color: #fff;
-        font-weight: 500;
-        transition: color 0.3s;
-    }
-
-    .nav-link.active {
-      color: #00c7ff;
-      border-bottom: 2px solid #00c7ff;
-    }
-    
-
     /* Main Content */
     .container {
       max-width: 1200px;
       margin: 2rem auto;
-      padding: 0 1rem;
+      padding: 90px 1rem 1rem;
     }
 
     .section-title {
@@ -109,7 +43,6 @@
       gap: 5px;
     }
 
-    /* Sample Cards */
     .samples-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -173,21 +106,26 @@
 </head>
 <body>
 
-  <!-- Navbar -->
-  <nav class="navbar">
-    <div class="logo">
-      <img src="logo.png" alt="Logo" />
-      <span>AquaDex</span>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="logo" onclick="location.href='home.html'">
+        <img src="logo.png" alt="Logo" />
+        <span>AquaDex</span>
+      </div>
+      <nav>
+        <a href="home.html">Home</a>
+        <a href="analysis.html">Analysis</a>
+        <a href="database.html">Database</a>
+        <a href="history.html" class="active">History</a>
+      </nav>
+      <div class="auth-container">
+        <a href="profile.html" class="user-icon" title="Profile">
+          <img src="icon1.jpg" alt="User Profile" />
+        </a>
+      </div>
     </div>
-    <div class="nav-links">
-      <a href="home.html" class="nav-link">Home</a>
-      <a href="analysis.html" class="nav-link">Analysis</a>
-      <a href="database.html" class="nav-link">Database</a>
-      <a href="history.html" class="nav-link active">History</a>
-    </div>
-  </nav>
+  </header>
 
-  <!-- Main Content -->
   <div class="container">
     <div class="section-title">
       <h2>Recent Samples</h2>
@@ -195,7 +133,6 @@
     </div>
 
     <div class="samples-grid">
-      <!-- Sample 1 -->
       <div class="sample-card">
         <img src="PlanktonSampleA.png" alt="Plankton Sample A" class="sample-image" />
         <div class="sample-info">
@@ -206,7 +143,6 @@
         </div>
       </div>
 
-      <!-- Sample 2 -->
       <div class="sample-card">
         <img src="costalwater.png" alt="Coastal Water B" class="sample-image" />
         <div class="sample-info">
@@ -217,7 +153,6 @@
         </div>
       </div>
 
-      <!-- Sample 3 -->
       <div class="sample-card">
         <img src="deepwater.png" alt="Deep Sea Sample" class="sample-image" />
         <div class="sample-info">

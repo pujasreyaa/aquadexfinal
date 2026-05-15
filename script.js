@@ -1,7 +1,3 @@
-// script.js
-// Beginner-friendly: DOM updates + calls to fakeApi.*
-// Change to real fetch endpoints later (see notes below).
-
 document.addEventListener('DOMContentLoaded', () => {
   init();
 });
@@ -42,7 +38,6 @@ function attachListeners(){
     try {
       const res = await fakeApi.uploadImage(f);
       alert(res.message + '\nDetected: ' + res.analysis.organismsDetected + ' organisms\nAvg conf: ' + res.analysis.avgConfidence + '%');
-      // After upload we can refresh lists
       loadRecent();
       loadOrganisms();
     } catch(err){
@@ -59,7 +54,6 @@ function attachListeners(){
     try {
       const sample = await fakeApi.captureSample();
       alert('Captured sample: ' + sample.title + ' — detected ' + sample.count + ' organisms (mock).');
-      // add to recent list by reloading
       loadRecent();
     } catch(err){
       console.error(err);
@@ -146,7 +140,6 @@ function renderPagination(total, page, perPage){
     return btn;
   };
 
-  // show prev, page numbers, next
   if(page > 1) container.appendChild(createBtn(page-1, 'Prev'));
   const start = Math.max(1, page - 2);
   const end = Math.min(pages, page + 2);
@@ -156,7 +149,6 @@ function renderPagination(total, page, perPage){
   if(page < pages) container.appendChild(createBtn(page+1, 'Next'));
 }
 
-/* simple debounce */
 function debounce(fn, ms=200){
   let t;
   return function(...args){

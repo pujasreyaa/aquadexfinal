@@ -6,14 +6,13 @@
   <title>AquaDex</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/png" href="logo.png">
-  <link rel="stylesheet" href="theme.css">
-  <script src="theme.js" defer></script>
+  
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
   <style>
     .user-greeting {
       margin-left: 20px;
-      font-weight: bold;
+      font-weight: 500;
       color: #f3f3f3;
     }
 
@@ -24,6 +23,7 @@
       background-color: transparent;
       border: none;
       cursor: pointer;
+      margin-right: -140px;
     }
 
     .profile-icon img {
@@ -33,7 +33,7 @@
     }
 
     .sign-in-btn {
-      background-color: #007bff;
+      background-color: #00bcd4;
       color: white;
       border: none;
       padding: 10px 15px;
@@ -44,32 +44,32 @@
   </style>
 </head>
 <body>
-  <!-- Navbar -->
   <header class="navbar">
-    <div class="logo">
-      <img src="logo.png" alt="AquaDex Logo">
-      <span>AquaDex</span>
-    </div>
-      
-    <nav>
-      <a href="home.html" class="active">Home</a>
-      <a href="analysis.html">Analysis</a>
-      <a href="database.html">Database</a>
-      <a href="history.html">History</a>
-      
-    </nav>
+    <div class="navbar-inner">
+      <div class="logo">
+        <img src="logo.png" alt="AquaDex Logo">
+        <span>AquaDex</span>
+      </div>
+        
+      <nav>
+        <a href="home.html" class="active">Home</a>
+        <a href="analysis.html">Analysis</a>
+        <a href="database.html">Database</a>
+        <a href="history.html">History</a>
+        
+      </nav>
 
-    <!-- Greeting / Auth buttons -->
-    <div class="auth-controls">
-      <span id="greeting" class="user-greeting"></span>
-      <button id="signInBtn" class="sign-in-btn">Sign In</button>
-      <button id="profileBtn" class="profile-icon">
-        <img src="icon1.jpg" alt="Profile Icon" />
-      </button>
+      
+      <div class="auth-controls">
+        <span id="greeting" class="user-greeting"></span>
+        <button id="signInBtn" class="sign-in-btn">Sign In</button>
+        <a href="profile.html" id="profileBtn" class="profile-icon">
+          <img src="icon1.jpg" alt="Profile Icon" />
+        </a>
+      </div>
     </div>
   </header>
 
-  <!-- Hero -->
   <section class="hero">
     <div class="hero-bg"></div>
     <div class="hero-content">
@@ -78,7 +78,7 @@
     </div>
   </section>
 
-  <!-- Stats row -->
+  
   <section class="stats">
     <div class="stat-card">
       <h2>12,847</h2>
@@ -93,7 +93,7 @@
       <p>Average Confidence</p>
     </div>
   </section>
-  <!-- Organism Table -->
+  
   <section class="organism-table">
     <div class="table-controls">
       <input type="text" placeholder="Search organisms...">
@@ -150,7 +150,7 @@
     </div>
   </section>
 
-  <!-- Recent Samples -->
+  
   <section class="recent-samples">
     <h2>Recent Samples</h2>
     <div class="sample-cards">
@@ -172,7 +172,7 @@
     </div>
   </section>
 
-  <!-- Footer -->
+  
   <footer class="footer">
     <div class="footer-section">
       <h4>Marine Organism Dex</h4>
@@ -204,9 +204,6 @@
       profileBtn.style.display = "flex";
       signInBtn.style.display = "none";
 
-      profileBtn.addEventListener("click", () => {
-        window.location.href = "profile.html";
-      });
     } else {
       greeting.style.display = "none";
       profileBtn.style.display = "none";
